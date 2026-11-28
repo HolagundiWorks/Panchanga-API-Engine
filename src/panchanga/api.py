@@ -14,6 +14,7 @@ from fastapi.responses import Response
 from . import __version__
 from .daily import Place, calculate_day
 from .drik import SwissDrik
+from . import publication
 
 app = FastAPI(
     title="Panchanga API Engine",
@@ -92,3 +93,27 @@ def app_festival_day(day: date) -> dict:
         "source": festivals["source"],
         "labels": labels,
     }
+
+
+PublicationId = Literal[tuple(publication.PUBLICATIONS)]
+
+
+@app.get("/v1/publications")
+def publications() -> dict:
+    """List the imported institution publications with provenance and review status."""
+    return {"publications": [publication.summary(key) for key in publication.PUBLICATIONS]}
+
+
+@app.get("/v1/publications/{publication_id}")
+def publication_summary(publication_id: PublicationId) -> dict:
+    """Return one publication's metadata, import notes and sequence anomalies."""
+    return publication.summary(publication_id)
+
+
+@app.get("/v1/publications/{publication_id}/days/{day}")
+def publication_day(publication_id: PublicationId, day: date) -> dict:
+    """Return one published day as a daily record, ready for `panchanga compare`."""
+    record = publication.record(publication_id, day)
+    if record is None:
+        raise HTTPException(404, "No row for this date in the publication")
+    return record

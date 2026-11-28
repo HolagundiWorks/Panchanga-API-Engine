@@ -18,4 +18,4 @@ test = ["pytest>=8,<10", "httpx>=0.28,<1"]
 panchanga = "panchanga.cli:main"
 
 [tool.setuptools.package-data]
-panchanga = ["daily.schema.json", "app_resources.json"]
+panchanga = ["daily.schema.json", "app_resources.json", "publications/*.json"]

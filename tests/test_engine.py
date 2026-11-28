@@ -162,3 +162,60 @@ def test_imported_resources_endpoint():
     assert event.json()["labels"]["en"] == "Chandramana Yugadi"
     assert event.json()["verification_status"] == "imported_unreviewed"
     assert client.get("/v1/resources/festivals/2026-03-20").status_code == 404
+
+
+def test_sringeri_publication_records_are_schema_valid():
+    from panchanga.publication import record, records, summary
+
+    schema = json.loads(files("panchanga").joinpath("daily.schema.json").read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    items = records("sringeri_2026_27")
+    assert len(items) == 385
+    assert all(not list(validator.iter_errors(item)) for item in items)
+    first = record("sringeri_2026_27", date(2026, 3, 19))
+    assert first["institution_id"] == "sringeri_sharada_peetham"
+    assert first["calculation_profile"]["method"] == "surya_siddhanta"
+    published = first["published"]
+    assert published["at_sunrise"]["tithi"] == {"index": 30, "paksha": "Krishna"}
+    assert published["at_sunrise"]["karana"] == {"name": "Naga"}
+    # Amavasya ends 0 ghati 34 vighati after the printed 06:39 sunrise.
+    assert published["transitions"]["tithi"][0] == {
+        "at": "2026-03-19T06:52:36.000+05:30", "enters": {"index": 1, "paksha": "Shukla"},
+    }
+    assert published["display"]["tithi"] == "ಅಮಾವಾಸ್ಯಾ"
+    # A 60-ghati tithi lasts the full day and produces no transition.
+    assert record("sringeri_2026_27", date(2026, 4, 1))["published"]["transitions"]["tithi"] == []
+    assert record("sringeri_2026_27", date(2027, 4, 7))["published"].get("transitions") is None
+    report = summary("sringeri_2026_27")
+    flagged = {(item["date"], item["field"]) for item in report["sequence_anomalies"]}
+    assert ("2026-03-31", "tithi") in flagged
+    assert ("2026-03-29", "tithi") not in flagged
+
+
+def test_publication_compare_reports_profile_mismatch(day_record):
+    from panchanga.publication import record
+
+    source = record("sringeri_2026_27", date(2026, 3, 21))
+    reviewed = compare([source], [day_record])[0]
+    assert reviewed["verification"]["status"] == "review"
+    assert {item["field"] for item in reviewed["verification"]["discrepancies"]} >= {
+        "calculation_profile.method", "calculation_profile.latitude",
+    }
+    assert reviewed["source"]["original"]["date"] == "2026-03-21"
+
+
+def test_publication_endpoints():
+    from fastapi.testclient import TestClient
+
+    from panchanga.api import app
+
+    client = TestClient(app)
+    listing = client.get("/v1/publications").json()["publications"]
+    assert [item["id"] for item in listing] == ["sringeri_2026_27"]
+    assert listing[0]["days"] == 385
+    assert listing[0]["dataset_status"] == "draft_extraction_cross_checked"
+    day = client.get("/v1/publications/sringeri_2026_27/days/2026-03-19")
+    assert day.status_code == 200
+    assert day.json()["published"]["vara"] == "Thursday"
+    assert client.get("/v1/publications/sringeri_2026_27/days/2025-01-01").status_code == 404
+    assert client.get("/v1/publications/unknown").status_code == 422
