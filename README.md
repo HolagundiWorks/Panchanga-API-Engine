@@ -33,6 +33,18 @@ Interactive OpenAPI documentation is available at `/docs`. Fetch the daily recor
 
 Madhva Nidhi contributes the Parabhava festival labels and terminology. Madhva Nidhi and Dvija share the institution directory and lunar observance markers. The festival catalogue covers 38 app-listed dates and has `imported_unreviewed` status. The markers have `app_heuristic` status, preserve the order in the original apps, and serve as reference material without determining observance dates. The primary publication and devotional resources are linked to their upstream entries.
 
+## Imported publications
+
+Dvija bundles the Sringeri Sharada Peetham Parabhava 2026–27 Kannada panchanga (Surya Siddhanta, 385 days from 2026-03-19 to 2027-04-07). The engine carries a byte-identical copy at `src/panchanga/publications/`, pinned to the Dvija revision it came from, and converts each row into a daily record. Its status is `draft_extraction_cross_checked`, and every record starts as `pending`.
+
+`GET /v1/publications` lists the imported publications. `GET /v1/publications/sringeri_2026_27` returns the import notes and an anga sequence report. `GET /v1/publications/sringeri_2026_27/days/{day}` returns one record. Use the CLI to export the whole year for `compare`:
+
+```powershell
+.\.venv\Scripts\python.exe -m panchanga.cli publication sringeri_2026_27 --output sringeri.json
+```
+
+Each record keeps the original row under `source.original`. Ghati values are converted from the printed sunrise, so times have minute resolution. The publication gives one karana per day, so karana transitions are left out. Coordinates and the PDF checksum are unknown, so `compare` reports a profile difference until a reviewer supplies them. Sequence anomalies are tithi, nakshatra or yoga names that break the cycle, such as a chaturthi between trayodashi and purnima. The converter reports them and does not change source values. The first check found ten such names, which were corrected in Dvija and confirmed against a Drik calculation; the current copy has none.
+
 See the [Panchanga API wiki](https://github.com/HolagundiWorks/Panchanga-API-Engine/wiki) or its [source](docs/Home.md) for route examples.
 
 ## Import and review

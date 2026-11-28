@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfoNotFoundError
 from .bundle import bundle
 from .daily import Place, calculate_day
 from .drik import AYANAMSHAS, SwissDrik
+from .publication import PUBLICATIONS, records as publication_records
 from .verify import compare
 
 
@@ -32,7 +33,9 @@ def main():
     package = commands.add_parser("bundle")
     package.add_argument("reviewed", type=Path)
     package.add_argument("--output", type=Path, required=True)
-    for command in (calculate, verify, commands.add_parser("schema")):
+    imported = commands.add_parser("publication")
+    imported.add_argument("id", choices=tuple(PUBLICATIONS))
+    for command in (calculate, verify, imported, commands.add_parser("schema")):
         command.add_argument("--output", type=Path)
     args = parser.parse_args()
 
@@ -42,6 +45,9 @@ def main():
             return
         if args.command == "schema":
             result = files("panchanga").joinpath("daily.schema.json").read_text(encoding="utf-8")
+        elif args.command == "publication":
+            records = list(publication_records(args.id))
+            result = json.dumps(records, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
         elif args.command == "compare":
             published = json.loads(args.published.read_text(encoding="utf-8-sig"))
             calculated = json.loads(args.calculated.read_text(encoding="utf-8-sig"))

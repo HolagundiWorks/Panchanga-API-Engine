@@ -20,6 +20,8 @@ Open `http://127.0.0.1:8000/docs` for interactive documentation.
 | `GET /v1/resources` | All imported app reference resources with provenance |
 | `GET /v1/resources/{section}` | One section, such as `institutions`, `festivals`, `lunar-markers`, `terminology` or `references` |
 | `GET /v1/resources/festivals/{day}` | Festival labels for an ISO calendar date in the Parabhava dataset |
+| `GET /v1/publications` | Imported institution publications with provenance and anomaly reports |
+| `GET /v1/publications/{id}/days/{day}` | One published day as a daily record, for example `sringeri_2026_27` |
 
 ```sh
 curl "http://127.0.0.1:8000/v1/panchanga?day=2026-03-21&latitude=12.9716&longitude=77.5946&timezone=Asia%2FKolkata&ayanamsha=lahiri"
@@ -33,6 +35,11 @@ curl "http://127.0.0.1:8000/v1/resources/festivals/2026-03-19"
 - **References** point to the upstream publication catalogue, festival index, Panchanga Puja and Sankalpa implementation. Source links are pinned to the imported app revisions.
 
 The festival list is a partial calendar marked `imported_unreviewed`. An absent date means the dataset has no entry for that date. Lunar markers carry `app_heuristic` status. For an institution's observance or ritual timing, consult that institution's publication and rules. Calculated days start as `pending`.
+
+## Imported publications
+
+- **Dvija** supplied the Sringeri Sharada Peetham Parabhava 2026–27 panchanga: 385 Surya Siddhanta days with tithi, nakshatra, yoga and karana ghati values, sunrise, sunset and Kannada names. It is a cross-checked draft extraction, not a verified dataset.
+- The engine converts each row into a daily record with the original row attached and lists cycle breaks for review. The first check found ten misread names, such as chaturthi for chaturdashi on 2026-03-31. They were corrected in Dvija, and the current copy has no breaks.
 
 ## Offline Android datasets
 
