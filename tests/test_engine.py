@@ -186,10 +186,29 @@ def test_sringeri_publication_records_are_schema_valid():
     # A 60-ghati tithi lasts the full day and produces no transition.
     assert record("sringeri_2026_27", date(2026, 4, 1))["published"]["transitions"]["tithi"] == []
     assert record("sringeri_2026_27", date(2027, 4, 7))["published"].get("transitions") is None
-    report = summary("sringeri_2026_27")
-    flagged = {(item["date"], item["field"]) for item in report["sequence_anomalies"]}
-    assert ("2026-03-31", "tithi") in flagged
-    assert ("2026-03-29", "tithi") not in flagged
+    # The ten names corrected upstream in Dvija leave no breaks in the anga order.
+    assert summary("sringeri_2026_27")["sequence_anomalies"] == []
+    corrected = record("sringeri_2026_27", date(2026, 3, 31))["source"]["original"]["tithi"][1]
+    assert (corrected["name"], corrected["name_source"]) == ("chaturdashi", "sequence_check")
+
+
+def test_sequence_anomalies_flag_out_of_order_names():
+    from panchanga.publication import sequence_anomalies
+
+    def row(day, tithi, ghati=30, yoga="vishkambha"):
+        return {"date": day, "paksha": "shukla",
+                "tithi": [{"name": tithi, "ghati": ghati, "vighati": 0}],
+                "nakshatra": [], "yoga": {"name": yoga, "ghati": 30, "vighati": 0}}
+
+    data = {"days": [
+        row("2026-03-28", "dashami", yoga="vishkambha"),
+        row("2026-03-29", "ekadashi", ghati=60, yoga="ayushman"),  # skipped yoga is allowed
+        row("2026-03-30", "ekadashi", yoga="saubhagya"),  # repeat after 60 ghati is allowed
+        row("2026-03-31", "chaturthi", yoga="shobhana"),
+    ]}
+    assert sequence_anomalies(data) == {"2026-03-31": [{
+        "field": "tithi", "name": "chaturthi", "index": 4, "previous_index": 11, "step": 23,
+    }]}
 
 
 def test_publication_compare_reports_profile_mismatch(day_record):

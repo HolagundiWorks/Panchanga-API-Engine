@@ -37,7 +37,7 @@ KARANA_NAMES = {name.lower(): name for name in (*MOVABLE_KARANAS, *FIXED_KARANAS
 CYCLE = {"tithi": 30, "nakshatra": 27, "yoga": 27}
 FULL_DAY_GHATI = 60
 
-DVIJA_COMMIT = "6cc19ffb7b3b73ed15ecaa65b3f44c1dfc960828"
+DVIJA_COMMIT = "26deb51cded363c907dffd1c163c6b7936f35bcd"
 DVIJA_BLOB = f"https://github.com/HolagundiWorks/Dvija/blob/{DVIJA_COMMIT}"
 
 PUBLICATIONS = {

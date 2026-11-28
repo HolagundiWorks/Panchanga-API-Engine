@@ -39,7 +39,7 @@ The festival list is a partial calendar marked `imported_unreviewed`. An absent 
 ## Imported publications
 
 - **Dvija** supplied the Sringeri Sharada Peetham Parabhava 2026–27 panchanga: 385 Surya Siddhanta days with tithi, nakshatra, yoga and karana ghati values, sunrise, sunset and Kannada names. It is a cross-checked draft extraction, not a verified dataset.
-- The engine converts each row into a daily record with the original row attached and lists cycle breaks for review. For example, on 2026-03-31 the row prints chaturthi where the sequence expects chaturdashi.
+- The engine converts each row into a daily record with the original row attached and lists cycle breaks for review. The first check found ten misread names, such as chaturthi for chaturdashi on 2026-03-31. They were corrected in Dvija, and the current copy has no breaks.
 
 ## Offline Android datasets
 

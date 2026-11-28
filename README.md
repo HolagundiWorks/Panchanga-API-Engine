@@ -43,7 +43,7 @@ Dvija bundles the Sringeri Sharada Peetham Parabhava 2026–27 Kannada panchanga
 .\.venv\Scripts\python.exe -m panchanga.cli publication sringeri_2026_27 --output sringeri.json
 ```
 
-Each record keeps the original row under `source.original`. Ghati values are converted from the printed sunrise, so times have minute resolution. The publication gives one karana per day, so karana transitions are left out. Coordinates and the PDF checksum are unknown, so `compare` reports a profile difference until a reviewer supplies them. Sequence anomalies are tithi, nakshatra or yoga names that break the cycle, such as a printed chaturthi between trayodashi and purnima. They are reported and left unchanged.
+Each record keeps the original row under `source.original`. Ghati values are converted from the printed sunrise, so times have minute resolution. The publication gives one karana per day, so karana transitions are left out. Coordinates and the PDF checksum are unknown, so `compare` reports a profile difference until a reviewer supplies them. Sequence anomalies are tithi, nakshatra or yoga names that break the cycle, such as a chaturthi between trayodashi and purnima. The converter reports them and does not change source values. The first check found ten such names, which were corrected in Dvija and confirmed against a Drik calculation; the current copy has none.
 
 See the [Panchanga API wiki](https://github.com/HolagundiWorks/Panchanga-API-Engine/wiki) or its [source](docs/Home.md) for route examples.
 

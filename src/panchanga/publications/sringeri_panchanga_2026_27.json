@@ -16,7 +16,8 @@
   "Ghati and vighati count from sunrise: 1 ghati = 24 minutes, 1 vighati = 24 seconds. end_time is the printed clock time in 24-hour form; day_offset is 1 when the end falls after midnight (the next civil date), computed from the digital data's sunrise plus ghati. Where the printed clock and the computed time differ by more than 3 minutes, both are kept and clock_check is set.",
   "The digital data's own end-time timestamps are 24 hours off on some rows and are not used.",
   "Unresolved: the term 'ವಿಷಂ' with its own ghati values in the printed rows is not a karana and is not stored. 2027-04-07 is not in the digital data; its tithi and nakshatra stay empty.",
-  "Kannada names (name_kn, masa_kn, paksha_kn) use the publisher's most frequent spelling in its digital panchanga for each name. publisher_kn and samvatsara_kn are from the printed cover."
+  "Kannada names (name_kn, masa_kn, paksha_kn) use the publisher's most frequent spelling in its digital panchanga for each name. publisher_kn and samvatsara_kn are from the printed cover.",
+  "Sequence check: 10 names that broke the tithi, nakshatra or yoga order were corrected (name_source sequence_check, with a review_note giving the old value). Each was confirmed against an independent Drik calculation. Ghati values were not changed."
  ],
  "days": [
   {
@@ -577,12 +578,14 @@
     {
      "ghati": 59,
      "vighati": 8,
-     "name": "chaturthi",
+     "name": "chaturdashi",
      "end_time": "06:27",
      "day_offset": 1,
      "end_time_computed": "06:12",
      "clock_check": "printed_and_computed_differ",
-     "name_kn": "ಚತುರ್ಥೀ"
+     "name_kn": "ಚತುರ್ದಶೀ",
+     "name_source": "sequence_check",
+     "review_note": "Was chaturthi (ಚತುರ್ಥೀ), which breaks the tithi order. Corrected to chaturdashi: the neighbouring rows require it and a Drik calculation agrees. Ghati values unchanged."
     }
    ],
    "nakshatra": [
@@ -1989,8 +1992,10 @@
    "yoga": {
     "ghati": 35,
     "vighati": 16,
-    "name": "siddha",
-    "name_kn": "ಸಿದ್ಧಃ"
+    "name": "siddhi",
+    "name_kn": "ಸಿದ್ಧಿಃ",
+    "name_source": "sequence_check",
+    "review_note": "Was siddha (ಸಿದ್ಧಃ), which breaks the yoga order. Corrected to siddhi: the neighbouring rows require it and a Drik calculation agrees. Ghati values unchanged."
    },
    "karana": {
     "ghati": 6,
@@ -2597,12 +2602,14 @@
     {
      "ghati": 55,
      "vighati": 7,
-     "name": "chaturthi",
+     "name": "chaturdashi",
      "end_time": "04:16",
      "day_offset": 1,
      "end_time_computed": "04:11",
      "clock_check": "printed_and_computed_differ",
-     "name_kn": "ಚತುರ್ಥೀ"
+     "name_kn": "ಚತುರ್ದಶೀ",
+     "name_source": "sequence_check",
+     "review_note": "Was chaturthi (ಚತುರ್ಥೀ), which breaks the tithi order. Corrected to chaturdashi: the neighbouring rows require it and a Drik calculation agrees. Ghati values unchanged."
     }
    ],
    "nakshatra": [
@@ -6699,10 +6706,12 @@
     {
      "ghati": 32,
      "vighati": 53,
-     "name": "trayodashi",
+     "name": "tritiya",
      "end_time": "19:29",
      "day_offset": 0,
-     "name_kn": "ತ್ರಯೋದಶೀ"
+     "name_kn": "ತೃತೀಯಾ",
+     "name_source": "sequence_check",
+     "review_note": "Was trayodashi (ತ್ರಯೋದಶೀ), which breaks the tithi order. Corrected to tritiya: the neighbouring rows require it and a Drik calculation agrees. Ghati values unchanged."
     }
    ],
    "nakshatra": [
@@ -6743,10 +6752,12 @@
     {
      "ghati": 31,
      "vighati": 32,
-     "name": "chaturdashi",
+     "name": "chaturthi",
      "end_time": "18:57",
      "day_offset": 0,
-     "name_kn": "ಚತುರ್ದಶೀ"
+     "name_kn": "ಚತುರ್ಥೀ",
+     "name_source": "sequence_check",
+     "review_note": "Was chaturdashi (ಚತುರ್ದಶೀ), which breaks the tithi order. Corrected to chaturthi: the neighbouring rows require it and a Drik calculation agrees. Ghati values unchanged."
     }
    ],
    "nakshatra": [
@@ -7910,11 +7921,12 @@
     {
      "ghati": 19,
      "vighati": 42,
-     "name": "magha",
+     "name": "purva_phalguni",
      "end_time": "14:16",
      "day_offset": 0,
-     "name_source": "sringeri_digital",
-     "name_kn": "ಮಘಾ"
+     "name_source": "sequence_check",
+     "name_kn": "ಪೂರ್ವಫಲ್ಗುನೀ",
+     "review_note": "Was magha (ಮಘಾ), filled earlier from the Sringeri digital data, which breaks the nakshatra order. Corrected to purva_phalguni: the neighbouring rows require it and a Drik calculation agrees. Ghati values unchanged."
     }
    ],
    "yoga": {
@@ -8537,8 +8549,10 @@
    "yoga": {
     "ghati": 23,
     "vighati": 50,
-    "name": "shubha",
-    "name_kn": "ಶುಭಃ"
+    "name": "shula",
+    "name_kn": "ಶೂಲಃ",
+    "name_source": "sequence_check",
+    "review_note": "Was shubha (ಶುಭಃ), which breaks the yoga order. Corrected to shula: the neighbouring rows require it and a Drik calculation agrees. Ghati values unchanged."
    },
    "karana": {
     "ghati": 8,
@@ -11095,8 +11109,10 @@
    "yoga": {
     "ghati": 45,
     "vighati": 53,
-    "name": "siddha",
-    "name_kn": "ಸಿದ್ಧಃ"
+    "name": "siddhi",
+    "name_kn": "ಸಿದ್ಧಿಃ",
+    "name_source": "sequence_check",
+    "review_note": "Was siddha (ಸಿದ್ಧಃ), which breaks the yoga order. Corrected to siddhi: the neighbouring rows require it and a Drik calculation agrees. Ghati values unchanged."
    },
    "karana": {
     "ghati": 17,
@@ -11943,8 +11959,10 @@
    "yoga": {
     "ghati": 6,
     "vighati": 14,
-    "name": "shubha",
-    "name_kn": "ಶುಭಃ"
+    "name": "shula",
+    "name_kn": "ಶೂಲಃ",
+    "name_source": "sequence_check",
+    "review_note": "Was shubha (ಶುಭಃ), which breaks the yoga order. Corrected to shula: the neighbouring rows require it and a Drik calculation agrees. Ghati values unchanged."
    },
    "karana": {
     "ghati": 29,
@@ -17003,8 +17021,10 @@
    "yoga": {
     "ghati": 6,
     "vighati": 5,
-    "name": "siddhi",
-    "name_kn": "ಸಿದ್ಧಿಃ"
+    "name": "siddha",
+    "name_kn": "ಸಿದ್ಧಃ",
+    "name_source": "sequence_check",
+    "review_note": "Was siddhi (ಸಿದ್ಧಿಃ), which breaks the yoga order. Corrected to siddha: the neighbouring rows require it and a Drik calculation agrees. Ghati values unchanged."
    },
    "karana": {
     "ghati": 14,
