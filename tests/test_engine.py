@@ -238,3 +238,37 @@ def test_publication_endpoints():
     assert day.json()["published"]["vara"] == "Thursday"
     assert client.get("/v1/publications/sringeri_2026_27/days/2025-01-01").status_code == 404
     assert client.get("/v1/publications/unknown").status_code == 422
+
+
+def test_institution_days_use_madhva_nidhi_tokens():
+    from fastapi.testclient import TestClient
+
+    from panchanga.api import app
+
+    client = TestClient(app)
+    listing = client.get("/v1/institutions").json()["institutions"]
+    assert [item["id"] for item in listing] == ["sringeri_sharada_peetham"]
+    day = client.get("/v1/institutions/sringeri_sharada_peetham/days/2026-03-19").json()
+    assert {key: day[key] for key in (
+        "samvatsara", "ayana", "ritu", "masa", "paksha", "tithi",
+        "vara", "nakshatra", "yoga", "karana", "source",
+    )} == {
+        "samvatsara": "PARABHAVA", "ayana": "UTTARAYANA", "ritu": "VASANTA", "masa": "CHAITRA",
+        "paksha": "KRISHNA", "tithi": "AMAVASYA", "vara": "THURSDAY",
+        "nakshatra": "UTTARA BHADRAPADA", "yoga": "SHUKLA", "karana": "NAGA",
+        "source": "SRINGERI SHARADA PEETHAM",
+    }
+    assert day["derived"] == ["ayana", "ritu"]
+    assert day["verification_status"] == "pending"
+    # The app's Pausha token is PUSHYA; adhika months keep their prefix.
+    assert client.get("/v1/institutions/sringeri_sharada_peetham/days/2027-01-20").json()["masa"] == "PUSHYA"
+    adhika = client.get("/v1/institutions/sringeri_sharada_peetham/days/2026-06-01").json()
+    assert (adhika["masa"], adhika["ritu"]) == ("ADHIKA JYESHTHA", "GRISHMA")
+    # 2027-04-07 has no published tithi, so the app falls back to its own calculation.
+    assert client.get("/v1/institutions/sringeri_sharada_peetham/days/2027-04-07").status_code == 404
+    week = client.get("/v1/institutions/sringeri_sharada_peetham/days",
+                      params={"start": "2026-03-19", "end": "2026-03-25"}).json()["days"]
+    assert [item["date"] for item in week][::6] == ["2026-03-19", "2026-03-25"]
+    assert client.get("/v1/institutions/sringeri_sharada_peetham/days",
+                      params={"start": "2026-03-19", "end": "2027-12-31"}).status_code == 422
+    assert client.get("/v1/institutions/srs_mantralaya/days/2026-03-19").status_code == 422

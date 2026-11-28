@@ -45,6 +45,12 @@ Dvija bundles the Sringeri Sharada Peetham Parabhava 2026–27 Kannada panchanga
 
 Each record keeps the original row under `source.original`. Ghati values are converted from the printed sunrise, so times have minute resolution. The publication gives one karana per day, so karana transitions are left out. Coordinates and the PDF checksum are unknown, so `compare` reports a profile difference until a reviewer supplies them. Sequence anomalies are tithi, nakshatra or yoga names that break the cycle, such as a chaturthi between trayodashi and purnima. The converter reports them and does not change source values. The first check found ten such names, which were corrected in Dvija and confirmed against a Drik calculation; the current copy has none.
 
+### Institution days for the apps
+
+Madhva Nidhi and Dvija can read published days in their own day format. `GET /v1/institutions` lists the institutions served. `GET /v1/institutions/sringeri_sharada_peetham/days/{day}` returns one day, and `GET /v1/institutions/sringeri_sharada_peetham/days?start=2026-03-19&end=2026-04-18` returns up to 400 days for caching.
+
+The day carries `samvatsara`, `ayana`, `ritu`, `masa`, `paksha`, `tithi`, `vara`, `nakshatra`, `yoga`, `karana` and `source` as uppercase tokens spelled as in Madhva Nidhi's `PanchangaStore`, so its `parseJson` reads the response unchanged. Values are those in effect at the published sunrise. The publication prints no ayana or ritu: ritu follows the lunar masa and ayana follows the sidereal sun at sunrise, and both are listed under `derived`. A date with no published tithi returns 404, so the app can fall back to its own calculation. Responses also give `verification_status`, the sunrise and sunset, and the Kannada display strings.
+
 See the [Panchanga API wiki](https://github.com/HolagundiWorks/Panchanga-API-Engine/wiki) or its [source](docs/Home.md) for route examples.
 
 ## Import and review

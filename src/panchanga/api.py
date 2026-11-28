@@ -14,7 +14,7 @@ from fastapi.responses import Response
 from . import __version__
 from .daily import Place, calculate_day
 from .drik import SwissDrik
-from . import publication
+from . import app_day, publication
 
 app = FastAPI(
     title="Panchanga API Engine",
@@ -117,3 +117,30 @@ def publication_day(publication_id: PublicationId, day: date) -> dict:
     if record is None:
         raise HTTPException(404, "No row for this date in the publication")
     return record
+
+
+InstitutionId = Literal[tuple(app_day.INSTITUTIONS)]
+MAX_RANGE_DAYS = 400
+
+
+@app.get("/v1/institutions")
+def institutions() -> dict:
+    """List institutions whose published Panchanga the API serves in the app day format."""
+    return {"institutions": app_day.institutions()}
+
+
+@app.get("/v1/institutions/{institution_id}/days")
+def institution_days(institution_id: InstitutionId, start: date, end: date) -> dict:
+    """Return published days from start to end, inclusive, in the app day format."""
+    if end < start or (end - start).days >= MAX_RANGE_DAYS:
+        raise HTTPException(422, f"Use an end on or after start, at most {MAX_RANGE_DAYS} days")
+    return {"institution_id": institution_id, "days": app_day.days(institution_id, start, end)}
+
+
+@app.get("/v1/institutions/{institution_id}/days/{day}")
+def institution_day(institution_id: InstitutionId, day: date) -> dict:
+    """Return one published day as the flat record Madhva Nidhi and Dvija read."""
+    value = app_day.day(institution_id, day)
+    if value is None:
+        raise HTTPException(404, "No published day with a sunrise tithi for this date")
+    return value
