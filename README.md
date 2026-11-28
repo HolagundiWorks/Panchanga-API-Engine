@@ -27,6 +27,14 @@ curl.exe "http://127.0.0.1:8000/v1/panchanga?day=2026-03-21&latitude=12.9716&lon
 
 Interactive OpenAPI documentation is available at `/docs`. Fetch the daily record schema at `/v1/schema`. The HTTP calculation endpoint returns a single record. The CLI emits a JSON array for a date range.
 
+## Imported app resources
+
+`GET /v1/resources` returns the imported application catalogues and their pinned source references. Use `GET /v1/resources/{section}` for `institutions`, `festivals`, `lunar-markers`, `terminology` or `references`. Use `GET /v1/resources/festivals/{day}` with an ISO date for the labels in Kannada, Sanskrit and English.
+
+Madhva Nidhi contributes the Parabhava festival labels and terminology. Madhva Nidhi and Dvija share the institution directory and lunar observance markers. The festival catalogue covers 38 app-listed dates and has `imported_unreviewed` status. The markers have `app_heuristic` status, preserve the order in the original apps, and serve as reference material without determining observance dates. The primary publication and devotional resources are linked to their upstream entries.
+
+See the [Panchanga API wiki](https://github.com/HolagundiWorks/Panchanga-API-Engine/wiki) or its [source](docs/Home.md) for route examples.
+
 ## Import and review
 
 The daily schema describes each element in the exported JSON array. App consumers should key records by date and calculation profile, and check the verification status before presenting them as verified. Calculation-only exports start as pending. They do not provide institution-specific observances.
@@ -43,7 +51,7 @@ The engine is licensed under [AGPL-3.0](LICENSE). The Drigganita adapter uses [P
 
 ## Android dataset distribution
 
-After review, publish the asset ZIP through a GitHub release. The bundle command requires a named reviewer, a source document SHA-256 and complete source display strings. Put those strings in `published.display` using the keys `samvatsara`, `ayana`, `ritu`, `masa`, `paksha`, `tithi`, `vara`, `nakshatra`, `yoga` and `karana`. The institution ID must match the app's configured ID, for example `srs` for the Mantralaya selection in Madhva Nidhi.
+After review, publish the asset ZIP through a GitHub release. The bundle command requires a named reviewer, a source document SHA-256 and complete source display strings. Put those strings in `published.display` using the keys `samvatsara`, `ayana`, `ritu`, `masa`, `paksha`, `tithi`, `vara`, `nakshatra`, `yoga` and `karana`. The institution ID must match the app's configured ID, for example `srs_mantralaya` for the Mantralaya selection in Madhva Nidhi.
 
 ```powershell
 .\.venv\Scripts\python.exe -m panchanga.cli bundle reviewed.json --output panchanga-assets.zip

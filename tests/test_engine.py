@@ -142,3 +142,23 @@ def test_http_api_daily_record_and_validation():
     assert response.json()["date"] == params["day"]
     assert client.get("/v1/schema").json()["title"] == "Panchanga daily record"
     assert client.get("/v1/panchanga", params={**params, "timezone": "Unknown/Place"}).status_code == 422
+
+
+def test_imported_resources_endpoint():
+    from fastapi.testclient import TestClient
+
+    from panchanga.api import app
+
+    client = TestClient(app)
+    data = client.get("/v1/resources").json()
+    assert len(data["institutions"]["items"]) == 10
+    assert data["institutions"]["items"][0]["id"] == "srs_mantralaya"
+    assert len(data["festivals"]["days"]) == 38
+    assert len(data["lunar_markers"]["items"]) == 19
+    assert len(data["terminology"]["labels"]["nakshatra"]) == 27
+    assert len(data["terminology"]["labels"]["samvatsara"]) == 60
+    assert client.get("/v1/resources/lunar-markers").json()["data"] == data["lunar_markers"]
+    event = client.get("/v1/resources/festivals/2026-03-19")
+    assert event.json()["labels"]["en"] == "Chandramana Yugadi"
+    assert event.json()["verification_status"] == "imported_unreviewed"
+    assert client.get("/v1/resources/festivals/2026-03-20").status_code == 404

@@ -1,6 +1,8 @@
 """Public HTTP interface for self-hosted Panchanga calculations."""
 
+import json
 from datetime import date
+from functools import lru_cache
 from importlib.resources import files
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfoNotFoundError
@@ -47,3 +49,46 @@ def daily_schema() -> Response:
     """Return the JSON Schema used by the API and Android dataset releases."""
     schema = files("panchanga").joinpath("daily.schema.json").read_bytes()
     return Response(schema, media_type="application/schema+json")
+
+
+@lru_cache(maxsize=1)
+def _app_resources() -> dict:
+    path = files("panchanga").joinpath("app_resources.json")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@app.get("/v1/resources")
+def app_resources() -> dict:
+    """Return the app reference catalogues with import status and sources."""
+    return _app_resources()
+
+
+@app.get("/v1/resources/{section}")
+def app_resource(
+    section: Literal["institutions", "festivals", "lunar-markers", "terminology", "references"],
+) -> dict:
+    """Return one reference resource section."""
+    resources = _app_resources()
+    return {
+        "schema_version": resources["schema_version"],
+        "section": section,
+        "data": resources[section.replace("-", "_")],
+    }
+
+
+@app.get("/v1/resources/festivals/{day}")
+def app_festival_day(day: date) -> dict:
+    """Return the labels published in the app for a single Parabhava festival date."""
+    resources = _app_resources()
+    festivals = resources["festivals"]
+    labels = festivals["days"].get(day.isoformat())
+    if labels is None:
+        raise HTTPException(404, "No festival entry for this date in the Parabhava dataset")
+    return {
+        "schema_version": resources["schema_version"],
+        "date": day.isoformat(),
+        "dataset_id": festivals["id"],
+        "verification_status": festivals["verification_status"],
+        "source": festivals["source"],
+        "labels": labels,
+    }

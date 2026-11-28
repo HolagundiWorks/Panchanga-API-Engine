@@ -1,0 +1,588 @@
+{
+  "schema_version": "1.0.0",
+  "institutions": {
+    "sources": [
+      "https://github.com/HolagundiWorks/MadhvaNidhi/blob/15eb7af4c3759f83c9c46392772a5b4a8ee0e8f3/app/src/main/java/com/paperdesk/launcher/data/PanchangaTraditions.kt",
+      "https://github.com/HolagundiWorks/Dvija/blob/28a906396994bc083bc5254ab5180315d345204d/shared/core/src/main/kotlin/com/paperdesk/launcher/data/PanchangaTraditions.kt"
+    ],
+    "items": [
+      {
+        "id": "srs_mantralaya",
+        "name_kn": "ಶ್ರೀ ರಾಘವೇಂದ್ರ ಸ್ವಾಮಿ ಮಠ — ಮಂತ್ರಾಲಯ",
+        "source_url": "https://srsmatha.org/panchanga.php",
+        "live_daily_data_in_madhvanidhi": true
+      },
+      {
+        "id": "uttaradi",
+        "name_kn": "ಶ್ರೀ ಉತ್ತರಾದಿ ಮಠ",
+        "source_url": "https://www.uttaradimath.org/panchanga",
+        "live_daily_data_in_madhvanidhi": false
+      },
+      {
+        "id": "udupi_palimaru",
+        "name_kn": "ಉಡುಪಿ ಶ್ರೀ ಪಲಿಮಾರು ಮಠ",
+        "source_url": "https://shripalimarumatha.org",
+        "live_daily_data_in_madhvanidhi": false
+      },
+      {
+        "id": "udupi_adamaru",
+        "name_kn": "ಉಡುಪಿ ಶ್ರೀ ಅದಮಾರು ಮಠ",
+        "source_url": "https://adamarumatha.com",
+        "live_daily_data_in_madhvanidhi": false
+      },
+      {
+        "id": "udupi_krishnapura",
+        "name_kn": "ಉಡುಪಿ ಶ್ರೀ ಕೃಷ್ಣಾಪುರ ಮಠ",
+        "source_url": null,
+        "live_daily_data_in_madhvanidhi": false
+      },
+      {
+        "id": "udupi_puttige",
+        "name_kn": "ಉಡುಪಿ ಶ್ರೀ ಪುತ್ತಿಗೆ ಮಠ",
+        "source_url": "https://puthige.org",
+        "live_daily_data_in_madhvanidhi": false
+      },
+      {
+        "id": "udupi_shirur",
+        "name_kn": "ಉಡುಪಿ ಶ್ರೀ ಶಿರೂರು ಮಠ",
+        "source_url": null,
+        "live_daily_data_in_madhvanidhi": false
+      },
+      {
+        "id": "udupi_sodhe",
+        "name_kn": "ಉಡುಪಿ ಶ್ರೀ ಸೋದೆ ಮಠ",
+        "source_url": "https://sodematha.in",
+        "live_daily_data_in_madhvanidhi": false
+      },
+      {
+        "id": "udupi_kaniyooru",
+        "name_kn": "ಉಡುಪಿ ಶ್ರೀ ಕಾಣಿಯೂರು ಮಠ",
+        "source_url": null,
+        "live_daily_data_in_madhvanidhi": false
+      },
+      {
+        "id": "udupi_pejavara",
+        "name_kn": "ಉಡುಪಿ ಶ್ರೀ ಪೇಜಾವರ ಮಠ",
+        "source_url": "https://pejavara.org",
+        "live_daily_data_in_madhvanidhi": false
+      }
+    ]
+  },
+  "festivals": {
+    "id": "parabhava",
+    "source": "https://github.com/HolagundiWorks/MadhvaNidhi/blob/15eb7af4c3759f83c9c46392772a5b4a8ee0e8f3/app/src/main/assets/madhwa/festivals.json",
+    "verification_status": "imported_unreviewed",
+    "start": "2026-03-19",
+    "end": "2027-03-22",
+    "days": {
+      "2026-03-19": {
+        "sa": "चान्द्रमान युगादिः",
+        "kn": "ಚಾಂದ್ರಮಾನ ಯುಗಾದಿ",
+        "en": "Chandramana Yugadi"
+      },
+      "2026-03-21": {
+        "sa": "चैत्र गौरी व्रतम्",
+        "kn": "ಚೈತ್ರ ಗೌರೀ ವ್ರತ",
+        "en": "Chaitra Gauri Vrata"
+      },
+      "2026-03-27": {
+        "sa": "श्रीरामनवमी",
+        "kn": "ಶ್ರೀ ರಾಮನವಮಿ",
+        "en": "Sri Ramanavami"
+      },
+      "2026-04-02": {
+        "sa": "चैत्र पूर्णिमा / हम्पी रथोत्सवः",
+        "kn": "ಚೈತ್ರ ಹುಣ್ಣಿಮೆ / ಹಂಪಿ ರಥೋತ್ಸವ",
+        "en": "Chaitra Purnima / Hampi Rathotsava"
+      },
+      "2026-04-20": {
+        "sa": "अक्षय तृतीया",
+        "kn": "ಅಕ್ಷಯ ತೃತೀಯಾ",
+        "en": "Akshaya Tritiya"
+      },
+      "2026-04-30": {
+        "sa": "नरसिंह जयन्ती",
+        "kn": "ನರಸಿಂಹ ಜಯಂತಿ",
+        "en": "Narasimha Jayanti"
+      },
+      "2026-08-12": {
+        "sa": "दीपस्तम्भ गौरी व्रतम्",
+        "kn": "ದೀಪಸ್ತಂಭ ಗೌರೀ ವ್ರತ",
+        "en": "Dipastambha Gauri Vrata"
+      },
+      "2026-08-16": {
+        "sa": "नाग चतुर्थी",
+        "kn": "ನಾಗ ಚತುರ್ಥಿ",
+        "en": "Naga Chaturthi"
+      },
+      "2026-08-17": {
+        "sa": "नाग पञ्चमी",
+        "kn": "ನಾಗ ಪಂಚಮಿ",
+        "en": "Naga Panchami"
+      },
+      "2026-08-26": {
+        "sa": "ऋग्वेद उपाकर्म",
+        "kn": "ಋಗ್ವೇದ ಉಪಾಕರ್ಮ",
+        "en": "Rgveda Upakarma"
+      },
+      "2026-08-28": {
+        "sa": "वरलक्ष्मी व्रतम् / यजुर्वेद उपाकर्म",
+        "kn": "ವರಲಕ್ಷ್ಮೀ ವ್ರತ / ಯಜುರ್ವೇದ ಉಪಾಕರ್ಮ",
+        "en": "Varalakshmi Vrata / Yajurveda Upakarma"
+      },
+      "2026-08-29": {
+        "sa": "श्रीराघवेन्द्र गुरु सार्वभौम आराधना",
+        "kn": "ಶ್ರೀ ರಾಘವೇಂದ್ರ ಗುರು ಸಾರ್ವಭೌಮ ಆರಾಧನೆ",
+        "en": "Sri Raghavendra Guru Sarvabhauma Aradhana"
+      },
+      "2026-08-30": {
+        "sa": "श्रीराघवेन्द्र गुरु सार्वभौम आराधना",
+        "kn": "ಶ್ರೀ ರಾಘವೇಂದ್ರ ಗುರು ಸಾರ್ವಭೌಮ ಆರಾಧನೆ",
+        "en": "Sri Raghavendra Guru Sarvabhauma Aradhana"
+      },
+      "2026-08-31": {
+        "sa": "श्रीराघवेन्द्र गुरु सार्वभौम आराधना",
+        "kn": "ಶ್ರೀ ರಾಘವೇಂದ್ರ ಗುರು ಸಾರ್ವಭೌಮ ಆರಾಧನೆ",
+        "en": "Sri Raghavendra Guru Sarvabhauma Aradhana"
+      },
+      "2026-09-04": {
+        "sa": "श्रीकृष्ण जन्माष्टमी",
+        "kn": "ಶ್ರೀ ಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ",
+        "en": "Sri Krishna Janmashtami"
+      },
+      "2026-09-14": {
+        "sa": "गणेश चतुर्थी / स्वर्ण गौरी व्रतम्",
+        "kn": "ಗಣೇಶ ಚತುರ್ಥಿ / ಸ್ವರ್ಣ ಗೌರೀ ವ್ರತ",
+        "en": "Ganesha Chaturthi / Svarna Gauri Vrata"
+      },
+      "2026-09-15": {
+        "sa": "ऋषि पञ्चमी",
+        "kn": "ಋಷಿ ಪಂಚಮಿ",
+        "en": "Rishi Panchami"
+      },
+      "2026-09-25": {
+        "sa": "अनन्त चतुर्दशी",
+        "kn": "ಅನಂತ ಚತುರ್ದಶಿ",
+        "en": "Ananta Chaturdashi"
+      },
+      "2026-10-11": {
+        "sa": "शरद नवरात्रि आरम्भः",
+        "kn": "ಶರದ್ ನವರಾತ್ರಿ ಆರಂಭ",
+        "en": "Sharada Navaratri beginning"
+      },
+      "2026-10-16": {
+        "sa": "सरस्वती आवाहनम्",
+        "kn": "ಸರಸ್ವತೀ ಆವಾಹನ",
+        "en": "Sarasvati Avahana"
+      },
+      "2026-10-18": {
+        "sa": "सरस्वती पूजा",
+        "kn": "ಸರಸ್ವತೀ ಪೂಜೆ",
+        "en": "Sarasvati Puja"
+      },
+      "2026-10-19": {
+        "sa": "दुर्गाष्टमी",
+        "kn": "ದುರ್ಗಾಷ್ಟಮಿ",
+        "en": "Durgashtami"
+      },
+      "2026-10-20": {
+        "sa": "महानवमी / विजयदशमी",
+        "kn": "ಮಹಾನವಮಿ / ವಿಜಯದಶಮಿ",
+        "en": "Mahanavami / Vijayadashami"
+      },
+      "2026-10-21": {
+        "sa": "मध्व जयन्ती",
+        "kn": "ಮಧ್ವ ಜಯಂತಿ",
+        "en": "Madhva Jayanti"
+      },
+      "2026-11-07": {
+        "sa": "नीरु तुम्बुव हब्ब",
+        "kn": "ನೀರು ತುಂಬುವ ಹಬ್ಬ",
+        "en": "Niru Tumbuva Habba"
+      },
+      "2026-11-08": {
+        "sa": "नरक चतुर्दशी / धन लक्ष्मी पूजा",
+        "kn": "ನರಕ ಚತುರ್ದಶಿ / ಧನ ಲಕ್ಷ್ಮೀ ಪೂಜೆ",
+        "en": "Naraka Chaturdashi / Dhana Lakshmi Puja"
+      },
+      "2026-11-09": {
+        "sa": "दीपावली अमावास्या",
+        "kn": "ದೀಪಾವಳಿ ಅಮಾವಾಸ್ಯೆ",
+        "en": "Dipavali Amavasya"
+      },
+      "2026-11-10": {
+        "sa": "बलिपाड्यम्",
+        "kn": "ಬಲಿಪಾಡ್ಯ",
+        "en": "Balipadya"
+      },
+      "2026-11-21": {
+        "sa": "उत्थान द्वादशी / तुलसी विवाहः",
+        "kn": "ಉತ್ಥಾನ ದ್ವಾದಶಿ / ತುಳಸೀ ವಿವಾಹ",
+        "en": "Utthana Dwadashi / Tulasi Vivaha"
+      },
+      "2026-12-22": {
+        "sa": "हनुमद्व्रतम्",
+        "kn": "ಹನುಮದ್ವ್ರತ",
+        "en": "Hanumadvrata"
+      },
+      "2027-01-15": {
+        "sa": "मकर सङ्क्रान्तिः",
+        "kn": "ಮಕರ ಸಂಕ್ರಾಂತಿ",
+        "en": "Makara Sankranti"
+      },
+      "2027-02-13": {
+        "sa": "रथ सप्तमी",
+        "kn": "ರಥ ಸಪ್ತಮಿ",
+        "en": "Ratha Saptami"
+      },
+      "2027-02-14": {
+        "sa": "भीष्माष्टमी",
+        "kn": "ಭೀಷ್ಮಾಷ್ಟಮಿ",
+        "en": "Bhishmashtami"
+      },
+      "2027-02-15": {
+        "sa": "मध्व नवमी",
+        "kn": "ಮಧ್ವ ನವಮಿ",
+        "en": "Madhva Navami"
+      },
+      "2027-02-20": {
+        "sa": "भारत हुण्णिमे / बल्लारि रथः",
+        "kn": "ಭಾರತ ಹುಣ್ಣಿಮೆ / ಬಳ್ಳಾರಿ ರಥ",
+        "en": "Bharata Hunnime / Ballari Ratha"
+      },
+      "2027-03-06": {
+        "sa": "महाशिवरात्रिः",
+        "kn": "ಮಹಾಶಿವರಾತ್ರಿ",
+        "en": "Mahashivaratri"
+      },
+      "2027-03-21": {
+        "sa": "कामदहनम्",
+        "kn": "ಕಾಮದಹನ",
+        "en": "Kamadahana"
+      },
+      "2027-03-22": {
+        "sa": "होली पूर्णिमा",
+        "kn": "ಹೋಳಿ ಹುಣ್ಣಿಮೆ",
+        "en": "Holi Purnima"
+      }
+    }
+  },
+  "lunar_markers": {
+    "sources": [
+      "https://github.com/HolagundiWorks/MadhvaNidhi/blob/15eb7af4c3759f83c9c46392772a5b4a8ee0e8f3/app/src/main/java/com/paperdesk/launcher/data/MadhwaDays.kt",
+      "https://github.com/HolagundiWorks/Dvija/blob/28a906396994bc083bc5254ab5180315d345204d/shared/core/src/main/kotlin/com/paperdesk/launcher/data/MadhwaDays.kt"
+    ],
+    "verification_status": "app_heuristic",
+    "items": [
+      {
+        "masa": null,
+        "paksha": null,
+        "tithi": "EKADASHI",
+        "label": "EKADASHI"
+      },
+      {
+        "masa": "CHAITRA",
+        "paksha": "shukla",
+        "tithi": "PRATIPADA",
+        "label": "UGADI"
+      },
+      {
+        "masa": "CHAITRA",
+        "paksha": "shukla",
+        "tithi": "NAVAMI",
+        "label": "RAMA NAVAMI"
+      },
+      {
+        "masa": "CHAITRA",
+        "paksha": "shukla",
+        "tithi": "PURNIMA",
+        "label": "HANUMAN JAYANTI"
+      },
+      {
+        "masa": "VAISHAKHA",
+        "paksha": "shukla",
+        "tithi": "TRITIYA",
+        "label": "AKSHAYA TRITIYA"
+      },
+      {
+        "masa": "VAISHAKHA",
+        "paksha": "shukla",
+        "tithi": "CHATURDASHI",
+        "label": "NARASIMHA JAYANTI"
+      },
+      {
+        "masa": "VAISHAKHA",
+        "paksha": "shukla",
+        "tithi": "PURNIMA",
+        "label": "KURMA JAYANTI"
+      },
+      {
+        "masa": "JYESHTHA",
+        "paksha": "shukla",
+        "tithi": "PURNIMA",
+        "label": "VATA SAVITRI"
+      },
+      {
+        "masa": "ASHADHA",
+        "paksha": "shukla",
+        "tithi": "EKADASHI",
+        "label": "SHAYANI EKADASHI"
+      },
+      {
+        "masa": "SHRAVANA",
+        "paksha": "krishna",
+        "tithi": "DWITIYA",
+        "label": "RAGHAVENDRA ARADHANA"
+      },
+      {
+        "masa": "SHRAVANA",
+        "paksha": "krishna",
+        "tithi": "ASHTAMI",
+        "label": "KRISHNA JANMASHTAMI"
+      },
+      {
+        "masa": "BHADRAPADA",
+        "paksha": "shukla",
+        "tithi": "CHATURTHI",
+        "label": "GANESHA CHATURTHI"
+      },
+      {
+        "masa": "ASHWAYUJA",
+        "paksha": "shukla",
+        "tithi": "DASHAMI",
+        "label": "VIJAYADASHAMI"
+      },
+      {
+        "masa": "KARTIKA",
+        "paksha": "krishna",
+        "tithi": "CHATURDASHI",
+        "label": "NARAKA CHATURDASHI"
+      },
+      {
+        "masa": "KARTIKA",
+        "paksha": "shukla",
+        "tithi": "DWADASHI",
+        "label": "TULASI VIVHA"
+      },
+      {
+        "masa": "MAGHA",
+        "paksha": "shukla",
+        "tithi": "NAVAMI",
+        "label": "MADHWA NAVAMI"
+      },
+      {
+        "masa": "MAGHA",
+        "paksha": "shukla",
+        "tithi": "PANCHAMI",
+        "label": "VASANTA PANCHAMI"
+      },
+      {
+        "masa": null,
+        "paksha": null,
+        "tithi": "PURNIMA",
+        "label": "PURNIMA"
+      },
+      {
+        "masa": null,
+        "paksha": null,
+        "tithi": "AMAVASYA",
+        "label": "AMAVASYA"
+      }
+    ]
+  },
+  "terminology": {
+    "source": "https://github.com/HolagundiWorks/MadhvaNidhi/blob/15eb7af4c3759f83c9c46392772a5b4a8ee0e8f3/app/src/main/java/com/paperdesk/launcher/data/PanchangaStore.kt",
+    "labels": {
+      "shukla_tithi": [
+        "PRATIPADA",
+        "DWITIYA",
+        "TRITIYA",
+        "CHATURTHI",
+        "PANCHAMI",
+        "SHASHTHI",
+        "SAPTAMI",
+        "ASHTAMI",
+        "NAVAMI",
+        "DASHAMI",
+        "EKADASHI",
+        "DWADASHI",
+        "TRAYODASHI",
+        "CHATURDASHI",
+        "PURNIMA"
+      ],
+      "krishna_tithi": [
+        "PRATIPADA",
+        "DWITIYA",
+        "TRITIYA",
+        "CHATURTHI",
+        "PANCHAMI",
+        "SHASHTHI",
+        "SAPTAMI",
+        "ASHTAMI",
+        "NAVAMI",
+        "DASHAMI",
+        "EKADASHI",
+        "DWADASHI",
+        "TRAYODASHI",
+        "CHATURDASHI",
+        "AMAVASYA"
+      ],
+      "nakshatra": [
+        "ASHWINI",
+        "BHARANI",
+        "KRITTIKA",
+        "ROHINI",
+        "MRIGASHIRA",
+        "ARDRA",
+        "PUNARVASU",
+        "PUSHYA",
+        "ASHLESHA",
+        "MAGHA",
+        "PURVA PHALGUNI",
+        "UTTARA PHALGUNI",
+        "HASTA",
+        "CHITRA",
+        "SWATI",
+        "VISHAKHA",
+        "ANURADHA",
+        "JYESHTHA",
+        "MULA",
+        "PURVA ASHADHA",
+        "UTTARA ASHADHA",
+        "SHRAVANA",
+        "DHANISHTA",
+        "SHATABHISHA",
+        "PURVA BHADRAPADA",
+        "UTTARA BHADRAPADA",
+        "REVATI"
+      ],
+      "masa": [
+        "CHAITRA",
+        "VAISHAKHA",
+        "JYESHTHA",
+        "ASHADHA",
+        "SHRAVANA",
+        "BHADRAPADA",
+        "ASHWAYUJA",
+        "KARTIKA",
+        "MARGASHIRSHA",
+        "PUSHYA",
+        "MAGHA",
+        "PHALGUNA"
+      ],
+      "yoga": [
+        "VISHKAMBHA",
+        "PRITI",
+        "AYUSHMAN",
+        "SAUBHAGYA",
+        "SHOBHANA",
+        "ATI GANDA",
+        "SUKARMA",
+        "DHRITI",
+        "SHOOLA",
+        "GANDA",
+        "VRIDDHI",
+        "DHRUVA",
+        "VYAGHATA",
+        "HARSHANA",
+        "VAJRA",
+        "SIDDHI",
+        "VYATIPATA",
+        "VARIYAN",
+        "PARIGHA",
+        "SHIVA",
+        "SIDDHA",
+        "SADHYA",
+        "SHUBHA",
+        "SHUKLA",
+        "BRAHMA",
+        "INDRA",
+        "VAIDHRITI"
+      ],
+      "samvatsara": [
+        "PRABHAVA",
+        "VIBHAVA",
+        "SHUKLA",
+        "PRAMODA",
+        "PRAJAPATI",
+        "ANGIRA",
+        "SHRIMUKHA",
+        "BHAVA",
+        "YUVA",
+        "DHATA",
+        "ISHVARA",
+        "BAHUDHANYA",
+        "PRAMATHI",
+        "VIKRAMA",
+        "VRISHA",
+        "CHITRABHANU",
+        "SVABHANU",
+        "TARANA",
+        "PARTHIVA",
+        "VYAYA",
+        "SARVAJIT",
+        "SARVADHARI",
+        "VIRODHI",
+        "VIKRITI",
+        "KHARA",
+        "NANDANA",
+        "VIJAYA",
+        "JAYA",
+        "MANMATHA",
+        "DURMUKHI",
+        "HEVILAMBI",
+        "VILAMBI",
+        "VIKARI",
+        "SHARVARI",
+        "PLAVA",
+        "SHUBHAKRIT",
+        "SHOBHAKRIT",
+        "KRODHI",
+        "VISHVAVASU",
+        "PARABHAVA",
+        "PLAVANGA",
+        "KILAKA",
+        "SAUMYA",
+        "SADHARANA",
+        "VIRODHIKRIT",
+        "PARIDHAVI",
+        "PRAMADI",
+        "ANANDA",
+        "RAKSHASA",
+        "ANALA",
+        "PINGALA",
+        "KALAYUKTI",
+        "SIDDHARTHI",
+        "RAUDRA",
+        "DURMATI",
+        "DUNDUBHI",
+        "RUDHIRODGARI",
+        "RAKTAKSHA",
+        "KRODHANA",
+        "AKSHAYA"
+      ]
+    }
+  },
+  "references": [
+    {
+      "id": "parabhava-publication-catalogue",
+      "title": "Parabhava 2026–27 publication catalogue",
+      "url": "https://github.com/HolagundiWorks/MadhvaNidhi/blob/15eb7af4c3759f83c9c46392772a5b4a8ee0e8f3/resources/reference/parabhava_kannada_catalogue.md"
+    },
+    {
+      "id": "madhwa-festivals-catalogue",
+      "title": "Madhwa festivals reference catalogue",
+      "url": "https://github.com/HolagundiWorks/MadhvaNidhi/blob/15eb7af4c3759f83c9c46392772a5b4a8ee0e8f3/resources/reference/madhwa_festivals_master_catalogue.md"
+    },
+    {
+      "id": "panchanga-puja",
+      "title": "Panchanga Puja entry in Madhva Nidhi",
+      "url": "https://github.com/HolagundiWorks/MadhvaNidhi/blob/15eb7af4c3759f83c9c46392772a5b4a8ee0e8f3/app/src/main/assets/library/puja/panchanga-puja.txt"
+    },
+    {
+      "id": "sankalpa",
+      "title": "Madhva Nidhi Sankalpa implementation",
+      "url": "https://github.com/HolagundiWorks/MadhvaNidhi/blob/15eb7af4c3759f83c9c46392772a5b4a8ee0e8f3/app/src/main/java/com/paperdesk/launcher/data/Sankalpa.kt"
+    }
+  ]
+}
