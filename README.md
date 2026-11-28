@@ -37,7 +37,7 @@ Madhva Nidhi contributes the Parabhava festival labels and terminology. Madhva N
 
 Dvija bundles the Sringeri Sharada Peetham Parabhava 2026–27 Kannada panchanga (Surya Siddhanta, 385 days from 2026-03-19 to 2027-04-07). The engine carries a byte-identical copy at `src/panchanga/publications/`, pinned to the Dvija revision it came from, and converts each row into a daily record. Its status is `draft_extraction_cross_checked`, and every record starts as `pending`.
 
-`GET /v1/publications` lists the imported publications. `GET /v1/publications/sringeri_2026_27` returns the import notes and an anga sequence report. `GET /v1/publications/sringeri_2026_27/days/{day}` returns one record. Use the CLI to export the whole year for `compare`:
+`GET /v1/publications` lists the imported publications. `GET /v1/publications/sringeri_2026_27` returns the import notes and an anga sequence report. `GET /v1/publications/sringeri_2026_27/days/{day}` returns one record. `GET /v1/publications/sringeri_2026_27/source` returns the file exactly as imported, in the format Dvija bundles, with its SHA-256 in `X-Asset-SHA256`. Use the CLI to export the whole year for `compare`:
 
 ```powershell
 .\.venv\Scripts\python.exe -m panchanga.cli publication sringeri_2026_27 --output sringeri.json

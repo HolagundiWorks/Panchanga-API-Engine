@@ -229,12 +229,17 @@ def to_daily_records(data: dict, meta: dict, asset_sha256: str | None = None) ->
     return records
 
 
-@lru_cache(maxsize=None)
-def _load(publication_id: str) -> tuple[dict, str]:
+def source_bytes(publication_id: str) -> bytes:
+    """Return the publication file exactly as imported, in the Dvija asset format."""
     meta = PUBLICATIONS.get(publication_id)
     if meta is None:
         raise KeyError(publication_id)
-    raw = files("panchanga").joinpath("publications", meta["file"]).read_bytes()
+    return files("panchanga").joinpath("publications", meta["file"]).read_bytes()
+
+
+@lru_cache(maxsize=None)
+def _load(publication_id: str) -> tuple[dict, str]:
+    raw = source_bytes(publication_id)
     return json.loads(raw.decode("utf-8")), hashlib.sha256(raw).hexdigest()
 
 

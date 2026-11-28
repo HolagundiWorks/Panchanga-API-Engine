@@ -238,6 +238,12 @@ def test_publication_endpoints():
     assert day.json()["published"]["vara"] == "Thursday"
     assert client.get("/v1/publications/sringeri_2026_27/days/2025-01-01").status_code == 404
     assert client.get("/v1/publications/unknown").status_code == 422
+    source = client.get("/v1/publications/sringeri_2026_27/source")
+    assert source.status_code == 200
+    assert source.content == files("panchanga").joinpath(
+        "publications", "sringeri_panchanga_2026_27.json").read_bytes()
+    assert source.headers["x-asset-sha256"] == listing[0]["asset_sha256"]
+    assert source.json()["publisher"] == "Sringeri Sharada Peetham"
 
 
 def test_institution_days_use_madhva_nidhi_tokens():

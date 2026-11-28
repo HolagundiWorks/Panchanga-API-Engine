@@ -22,6 +22,7 @@ Open `http://127.0.0.1:8000/docs` for interactive documentation.
 | `GET /v1/resources/festivals/{day}` | Festival labels for an ISO calendar date in the Parabhava dataset |
 | `GET /v1/publications` | Imported institution publications with provenance and anomaly reports |
 | `GET /v1/publications/{id}/days/{day}` | One published day as a daily record, for example `sringeri_2026_27` |
+| `GET /v1/publications/{id}/source` | The publication file as imported, in the format Dvija bundles |
 | `GET /v1/institutions` | Institutions with published days in the app day format |
 | `GET /v1/institutions/{id}/days/{day}` | One day as the flat record Madhva Nidhi and Dvija read, for example `sringeri_sharada_peetham` |
 | `GET /v1/institutions/{id}/days?start=&end=` | Up to 400 days in the app day format |

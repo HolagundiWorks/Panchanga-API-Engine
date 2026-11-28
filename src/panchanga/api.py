@@ -104,6 +104,15 @@ def publications() -> dict:
     return {"publications": [publication.summary(key) for key in publication.PUBLICATIONS]}
 
 
+@app.get("/v1/publications/{publication_id}/source")
+def publication_source(publication_id: PublicationId) -> Response:
+    """Return the publication file as imported, in the format Dvija bundles and reads."""
+    raw = publication.source_bytes(publication_id)
+    checksum = publication.summary(publication_id)["asset_sha256"]
+    return Response(raw, media_type="application/json",
+                    headers={"ETag": f'"{checksum}"', "X-Asset-SHA256": checksum})
+
+
 @app.get("/v1/publications/{publication_id}")
 def publication_summary(publication_id: PublicationId) -> dict:
     """Return one publication's metadata, import notes and sequence anomalies."""
