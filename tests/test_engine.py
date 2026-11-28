@@ -1,0 +1,144 @@
+from datetime import UTC, date, datetime, timedelta
+from importlib.resources import files
+import json
+from zoneinfo import ZoneInfo
+
+import pytest
+from jsonschema import Draft202012Validator, FormatChecker
+
+from panchanga.core import elements, ghati_end, karana_name
+from panchanga.daily import Place, calculate_day
+from panchanga.drik import SwissDrik
+from panchanga.verify import compare
+
+
+def test_anga_boundaries_and_karana_cycle():
+    assert elements(350, 2)["tithi"] == {"index": 2, "paksha": "Shukla"}
+    assert elements(0, 180)["tithi"] == {"index": 16, "paksha": "Krishna"}
+    assert elements(350, 10)["yoga"]["index"] == 1
+    assert elements(0, 40)["nakshatra_pada"] == {"index": 13, "nakshatra": 4, "pada": 1}
+    assert [karana_name(i) for i in (0, 1, 7, 8, 56, 57, 58, 59)] == [
+        "Kimstughna", "Bava", "Vishti", "Bava", "Vishti", "Shakuni", "Chatushpada", "Naga"
+    ]
+    with pytest.raises(ValueError):
+        karana_name(-1)
+
+
+def test_ghati_preserves_offset_and_crosses_midnight():
+    sunrise = datetime(2026, 3, 21, 6, 20, tzinfo=ZoneInfo("Asia/Kolkata"))
+    assert ghati_end(sunrise, 21, 16).isoformat() == "2026-03-21T14:50:24+05:30"
+    assert ghati_end(sunrise, 50, 0).isoformat() == "2026-03-22T02:20:00+05:30"
+    with pytest.raises(ValueError):
+        ghati_end(sunrise, 0, 60)
+
+
+class LinearGanita:
+    profile = {"method": "test", "ayanamsha": None}
+    start = datetime(2026, 3, 21, 6, tzinfo=UTC)
+
+    def solar_event(self, after, place, *, rising):
+        return after + timedelta(hours=6 if rising else 18)
+
+    def longitudes(self, moment):
+        elapsed_hours = (moment - self.start).total_seconds() / 3600
+        return 0, (354 + elapsed_hours) % 360
+
+
+def test_transitions_wrap_and_exclude_following_sunrise():
+    day = calculate_day(date(2026, 3, 21), Place(0, 0, "UTC"), LinearGanita())
+    karanas = day["calculated"]["transitions"]["karana"]
+    assert [item["enters"]["index"] for item in karanas] == [0, 1, 2]
+    assert karanas[0]["at"] == "2026-03-21T12:00:00.000+00:00"
+
+
+@pytest.fixture(scope="module")
+def day_record():
+    return calculate_day(date(2026, 3, 21), Place(12.9716, 77.5946, "Asia/Kolkata"), SwissDrik("lahiri"))
+
+
+def test_swiss_export_schema_and_transition_accuracy(day_record):
+    schema = json.loads(files("panchanga").joinpath("daily.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(day_record)
+    data = day_record["calculated"]
+    assert data["sunrise"].startswith("2026-03-21T06:")
+    assert data["vara"] == "Saturday"
+    assert data["sunrise"] < data["sunset"] < data["next_sunrise"]
+    backend = SwissDrik("lahiri")
+    for field, events in data["transitions"].items():
+        assert events
+        for event in events:
+            instant = datetime.fromisoformat(event["at"])
+            before = elements(*backend.longitudes(instant - timedelta(seconds=1)))
+            after = elements(*backend.longitudes(instant + timedelta(seconds=1)))
+            assert before[field] != event["enters"]
+            assert after[field] == event["enters"]
+
+
+def test_comparison_preserves_source_and_checks_profile_first(day_record):
+    from copy import deepcopy
+
+    source = deepcopy(day_record)
+    source["institution_id"] = "example"
+    source["source"] = {"page": 12}
+    source["published"] = {"at_sunrise": {"tithi": {"index": 30}}}
+    source["calculated"] = None
+    result, = compare([source], [day_record])
+    assert result["published"] == source["published"]
+    assert result["source"] == {"page": 12}
+    assert result["verification"]["discrepancies"][0]["code"] == "V012"
+    source["calculation_profile"]["method"] = "surya_siddhanta"
+    result, = compare([source], [day_record])
+    assert [item["code"] for item in result["verification"]["discrepancies"]] == ["V007"]
+    assert source["calculated"] is None
+
+
+def test_missing_dates_and_time_tolerance(day_record):
+    from copy import deepcopy
+
+    source = deepcopy(day_record)
+    sunrise = datetime.fromisoformat(day_record["calculated"]["sunrise"])
+    source["published"] = {"sunrise": (sunrise + timedelta(seconds=45)).isoformat()}
+    assert compare([source], [day_record])[0]["verification"]["status"] == "match"
+    assert compare([source], [day_record], 30)[0]["verification"]["status"] == "review"
+    assert compare([], [day_record])[0]["verification"]["discrepancies"][0]["code"] == "V011"
+
+
+def test_android_bundle_only_accepts_reviewed_source_records(day_record, tmp_path):
+    from copy import deepcopy
+    from zipfile import ZipFile
+
+    from panchanga.bundle import DISPLAY_FIELDS, bundle
+
+    source = deepcopy(day_record)
+    source["institution_id"] = "srs"
+    source["source"] = {"document_sha256": "a" * 64}
+    source["published"] = {"display": {field: f"Test {field}" for field in DISPLAY_FIELDS}}
+    path = tmp_path / "panchanga-assets.zip"
+    with pytest.raises(ValueError, match="named reviewer"):
+        bundle([source], path)
+    assert not path.exists()
+    source["verification"].update(status="verified", reviewed_by="Test reviewer")
+    bundle([source], path)
+    with ZipFile(path) as archive:
+        assert archive.namelist() == ["panchanga/srs/2026-03-21.json"]
+        assert json.loads(archive.read(archive.namelist()[0])) == source
+    with pytest.raises(ValueError, match="Duplicate institution and date"):
+        bundle([source, source], path)
+
+
+def test_http_api_daily_record_and_validation():
+    from fastapi.testclient import TestClient
+
+    from panchanga.api import app
+
+    client = TestClient(app)
+    params = {
+        "day": "2026-03-21", "latitude": 12.9716, "longitude": 77.5946,
+        "timezone": "Asia/Kolkata", "ayanamsha": "lahiri",
+    }
+    response = client.get("/v1/panchanga", params=params)
+    assert response.status_code == 200
+    assert response.json()["verification"]["status"] == "pending"
+    assert response.json()["date"] == params["day"]
+    assert client.get("/v1/schema").json()["title"] == "Panchanga daily record"
+    assert client.get("/v1/panchanga", params={**params, "timezone": "Unknown/Place"}).status_code == 422

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panchanga-engine"
+version = "0.1.0"
+description = "Sunrise-based Panchanga calculation and source comparison"
+requires-python = ">=3.11"
+dependencies = ["tzdata>=2024.1", "jsonschema>=4,<5"]
+
+[project.optional-dependencies]
+drik = ["pyswisseph==2.10.3.2"]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pyswisseph==2.10.3.2"]
+test = ["pytest>=8,<10", "httpx>=0.28,<1"]
+
+[project.scripts]
+panchanga = "panchanga.cli:main"
+
+[tool.setuptools.package-data]
+panchanga = ["daily.schema.json"]

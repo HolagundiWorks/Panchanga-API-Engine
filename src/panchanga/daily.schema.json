@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Panchanga daily record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "date",
+    "institution_id",
+    "sampradaya",
+    "calculation_profile",
+    "source",
+    "published",
+    "calculated",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "institution_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sampradaya": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "calculation_profile": {
+      "$ref": "#/$defs/profile"
+    },
+    "calculated_profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/profile"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "published": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "calculated": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/calculated"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "status",
+        "discrepancies",
+        "reviewed_by"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "match",
+            "review",
+            "verified"
+          ]
+        },
+        "discrepancies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "field",
+              "published",
+              "calculated"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^V0(0[1-9]|1[0-2])$"
+              },
+              "field": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reviewed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tolerance_seconds": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tithi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "paksha"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "paksha": {
+          "enum": [
+            "Shukla",
+            "Krishna"
+          ]
+        }
+      }
+    },
+    "nakshatra": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 27
+        }
+      }
+    },
+    "yoga": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 27
+        }
+      }
+    },
+    "karana": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "name"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 59
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "nakshatra_pada": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "nakshatra",
+        "pada"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 108
+        },
+        "nakshatra": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 27
+        },
+        "pada": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "method",
+        "ayanamsha",
+        "latitude",
+        "longitude",
+        "timezone",
+        "day_boundary"
+      ],
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "ayanamsha": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "day_boundary": {
+          "const": "sunrise"
+        }
+      }
+    },
+    "calculated": {
+      "type": "object",
+      "required": [
+        "engine_version",
+        "vara",
+        "sunrise",
+        "sunset",
+        "next_sunrise",
+        "sun_longitude",
+        "moon_longitude",
+        "at_sunrise",
+        "transitions"
+      ],
+      "properties": {
+        "engine_version": {
+          "type": "string"
+        },
+        "vara": {
+          "enum": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        "sunrise": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sunset": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "next_sunrise": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sun_longitude": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        },
+        "moon_longitude": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        },
+        "at_sunrise": {
+          "type": "object",
+          "required": [
+            "tithi",
+            "nakshatra",
+            "yoga",
+            "karana",
+            "nakshatra_pada"
+          ],
+          "properties": {
+            "tithi": {
+              "$ref": "#/$defs/tithi"
+            },
+            "nakshatra": {
+              "$ref": "#/$defs/nakshatra"
+            },
+            "yoga": {
+              "$ref": "#/$defs/yoga"
+            },
+            "karana": {
+              "$ref": "#/$defs/karana"
+            },
+            "nakshatra_pada": {
+              "$ref": "#/$defs/nakshatra_pada"
+            }
+          }
+        },
+        "transitions": {
+          "type": "object",
+          "required": [
+            "tithi",
+            "nakshatra",
+            "yoga",
+            "karana",
+            "nakshatra_pada"
+          ],
+          "properties": {
+            "tithi": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "at",
+                  "enters"
+                ],
+                "properties": {
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "enters": {
+                    "$ref": "#/$defs/tithi"
+                  }
+                }
+              }
+            },
+            "nakshatra": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "at",
+                  "enters"
+                ],
+                "properties": {
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "enters": {
+                    "$ref": "#/$defs/nakshatra"
+                  }
+                }
+              }
+            },
+            "yoga": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "at",
+                  "enters"
+                ],
+                "properties": {
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "enters": {
+                    "$ref": "#/$defs/yoga"
+                  }
+                }
+              }
+            },
+            "karana": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "at",
+                  "enters"
+                ],
+                "properties": {
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "enters": {
+                    "$ref": "#/$defs/karana"
+                  }
+                }
+              }
+            },
+            "nakshatra_pada": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "at",
+                  "enters"
+                ],
+                "properties": {
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "enters": {
+                    "$ref": "#/$defs/nakshatra_pada"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
