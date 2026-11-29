@@ -141,6 +141,7 @@ def test_http_api_daily_record_and_validation():
     assert response.json()["verification"]["status"] == "pending"
     assert response.json()["date"] == params["day"]
     assert client.get("/v1/schema").json()["title"] == "Panchanga daily record"
+    assert client.get("/healthz").json()["status"] == "ok"
     assert client.get("/v1/panchanga", params={**params, "timezone": "Unknown/Place"}).status_code == 422
 
 

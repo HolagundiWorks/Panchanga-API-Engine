@@ -24,6 +24,12 @@ app = FastAPI(
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
 
 
+@app.get("/healthz", include_in_schema=False)
+def health() -> dict:
+    """Liveness check for the hosting platform."""
+    return {"status": "ok", "version": __version__}
+
+
 @app.get("/v1/panchanga")
 def daily_panchanga(
     day: date,

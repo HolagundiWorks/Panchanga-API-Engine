@@ -27,6 +27,10 @@ curl.exe "http://127.0.0.1:8000/v1/panchanga?day=2026-03-21&latitude=12.9716&lon
 
 Interactive OpenAPI documentation is available at `/docs`. Fetch the daily record schema at `/v1/schema`. The HTTP calculation endpoint returns a single record. The CLI emits a JSON array for a date range.
 
+## Deploy
+
+The `Dockerfile` builds the HTTP API image and listens on `$PORT` (default 8000). `render.yaml` describes a Render web service that builds from `main`, redeploys on each push and checks `/healthz`. Set the deployed HTTPS address in the apps: `MADHVANIDHI_PANCHANGA_API_URL` for Madhva Nidhi and `panchangaApiBaseUrl` (or `PANCHANGA_API_BASE_URL`) for Dvija.
+
 ## Imported app resources
 
 `GET /v1/resources` returns the imported application catalogues and their pinned source references. Use `GET /v1/resources/{section}` for `institutions`, `festivals`, `lunar-markers`, `terminology` or `references`. Use `GET /v1/resources/festivals/{day}` with an ISO date for the labels in Kannada, Sanskrit and English.
